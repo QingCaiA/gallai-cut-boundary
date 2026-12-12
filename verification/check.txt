@@ -1,0 +1,448 @@
+Source scan passed for 24 modules and 45 public theorems.
+$ git -C .lake/packages/mathlib rev-parse HEAD
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+exit 0
+
+$ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/plausible rev-parse HEAD
+77e08eddc486491d7b9e470926b3dbe50319451a
+exit 0
+
+$ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/LeanSearchClient rev-parse HEAD
+25078369972d295301f5a1e53c3e5850cf6d9d4c
+exit 0
+
+$ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/importGraph rev-parse HEAD
+e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+exit 0
+
+$ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/proofwidgets rev-parse HEAD
+c4919189477c3221e6a204008998b0d724f49904
+exit 0
+
+$ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/aesop rev-parse HEAD
+5d50b08dedd7d69b3d9b3176e0d58a23af228884
+exit 0
+
+$ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/Qq rev-parse HEAD
+fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+exit 0
+
+$ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/batteries rev-parse HEAD
+f5d04a9c4973d401c8c92500711518f7c656f034
+exit 0
+
+$ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+
+exit 0
+
+$ git -C .lake/packages/Cli rev-parse HEAD
+02dbd02bc00ec4916e99b04b2245b30200e200d0
+exit 0
+
+$ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+
+exit 0
+
+$ lake --version
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+exit 0
+
+$ lake env lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+exit 0
+
+$ lake build
+✔ [856/880] Built Boundary.Basic
+✔ [857/880] Built Boundary.Model
+✔ [858/880] Built Boundary.Gallai
+✔ [859/880] Built Boundary.Plan
+✔ [860/880] Built Boundary.Profile
+✔ [861/880] Built Boundary.Family
+✔ [862/880] Built Boundary.Arithmetic
+✔ [863/880] Built Boundary.Obstruction
+✔ [864/880] Built Boundary.Many
+✔ [865/880] Built Boundary.Weights
+✔ [866/880] Built Boundary.Nine
+✔ [867/880] Built Boundary.Algorithm
+✔ [868/880] Built Boundary.Primitive
+✔ [869/880] Built Boundary.Binary
+✔ [870/880] Built Boundary.Totals
+✔ [871/880] Built Boundary.Repair
+✔ [872/880] Built Boundary.Path
+✔ [873/880] Built Boundary.Structural
+✔ [874/880] Built Boundary.Counting
+✔ [875/880] Built Boundary.Realize
+✔ [876/880] Built Boundary.Root
+✔ [877/880] Built Boundary.Small
+✔ [878/880] Built Boundary.Witness
+✔ [879/880] Built Boundary
+Build completed successfully.
+exit 0
+
+$ lake env lean -DwarningAsError=true Audit.lean
+def Boundary.Good : (ℕ → ℕ → ℕ) → Finset ℕ → Prop :=
+fun (c : ℕ → ℕ → ℕ) (s : Finset ℕ) =>
+  (∀ x ∈ s, ∀ y ∈ s, c x y = c y x) ∧ ∀ x ∈ s, ∀ y ∈ s, ∀ z ∈ s, c x y = c x z ∨ c x y = c y z ∨ c x z = c y z
+def Boundary.palette : (ℕ → ℕ → ℕ) → Finset ℕ → Finset ℕ :=
+fun (c : ℕ → ℕ → ℕ) (s : Finset ℕ) => s.biUnion fun (x : ℕ) => Finset.image (c x) (s.erase x)
+def Boundary.mass : (ℕ → ℕ → ℕ) → Finset ℕ → ℕ → ℕ :=
+fun (c : ℕ → ℕ → ℕ) (s : Finset ℕ) (i : ℕ) => ∑ x ∈ s, ∑ y ∈ s, if x ≠ y ∧ c x y = i then 1 else 0
+def Boundary.Hom : (ℕ → ℕ → ℕ) → Finset ℕ → Finset ℕ → Prop :=
+fun (c : ℕ → ℕ → ℕ) (s a : Finset ℕ) => ∀ x ∈ a, ∀ y ∈ a, ∀ z ∈ s, z ∉ a → c x z = c y z
+def Boundary.PrimeBlock : (ℕ → ℕ → ℕ) → Finset ℕ → Prop :=
+fun (c : ℕ → ℕ → ℕ) (s : Finset ℕ) => ∀ a ⊆ s, 2 ≤ a.card → Boundary.Hom c s a → a = s
+inductive Boundary.Binary : (ℕ → ℕ → ℕ) → Finset ℕ → Prop
+number of parameters: 1
+constructors:
+Boundary.Binary.single : ∀ {c : ℕ → ℕ → ℕ} (x : ℕ), Boundary.Binary c {x}
+Boundary.Binary.join : ∀ {c : ℕ → ℕ → ℕ} {a b : Finset ℕ} (i : ℕ),
+  Disjoint a b →
+    (∀ x ∈ a, ∀ y ∈ b, c x y = i ∧ c y x = i) → Boundary.Binary c a → Boundary.Binary c b → Boundary.Binary c (a ∪ b)
+inductive Boundary.Plan : (ℕ → ℕ → ℕ) → Finset ℕ → ℕ → Prop
+number of parameters: 1
+constructors:
+Boundary.Plan.single : ∀ {c : ℕ → ℕ → ℕ} (x : ℕ), Boundary.Plan c {x} 0
+Boundary.Plan.pair : ∀ {c : ℕ → ℕ → ℕ} {s : Finset ℕ}, s.card = 2 → Boundary.Plan c s 0
+Boundary.Plan.four : ∀ {c : ℕ → ℕ → ℕ} {s : Finset ℕ},
+  s.card = 4 → Boundary.PrimeBlock c s → (Boundary.palette c s).card = 2 → Boundary.Plan c s 1
+Boundary.Plan.splice : ∀ {c : ℕ → ℕ → ℕ} {s a : Finset ℕ} {x p q : ℕ},
+  a ⊆ s →
+    x ∈ a → Boundary.Hom c s a → Boundary.Plan c (insert x (s \ a)) p → Boundary.Plan c a q → Boundary.Plan c s (p + q)
+inductive Boundary.Model : ℕ → (ℕ → ℕ) → Prop
+number of parameters: 0
+constructors:
+Boundary.Model.leaf : Boundary.Model 1 fun (x : ℕ) => 0
+Boundary.Model.node : ∀ {x y : ℕ} {u v : ℕ → ℕ} (j : ℕ),
+  Boundary.Model x u →
+    Boundary.Model y v → Boundary.Model (x + y) fun (i : ℕ) => u i + v i + if j = i then 2 * (x * y) else 0
+inductive Boundary.Run : Bool → Multiset ℕ → (ℕ → ℕ) → Prop
+number of parameters: 1
+constructors:
+Boundary.Run.done : ∀ {largest : Bool} {s : Multiset ℕ}, (∀ m ∈ s, m = 1) → Boundary.Run largest s fun (x : ℕ) => 0
+Boundary.Run.cut : ∀ {largest : Bool} {s : Multiset ℕ} {x y : ℕ} {w : ℕ → ℕ} (j : ℕ),
+  0 < x →
+    x ≤ y →
+      (largest = true → ∀ m ∈ s, m ≤ x + y) →
+        Boundary.Run largest (x ::ₘ y ::ₘ s) w →
+          Boundary.Run largest ((x + y) ::ₘ s) fun (i : ℕ) => w i + if j = i then 2 * (x * y) else 0
+inductive Boundary.Profile : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+number of parameters: 1
+constructors:
+Boundary.Profile.leaf : ∀ {m : ℕ}, Boundary.Profile m 1 0 0 0 0
+Boundary.Profile.join : ∀ {m x y r b p q s d u v : ℕ} (i j : ℕ),
+  i + j ≤ 1 →
+    (i + j = 0 → x + y ≤ m) →
+      Boundary.Profile m x r b p q →
+        Boundary.Profile m y s d u v →
+          Boundary.Profile m (x + y) (r + s + i * (2 * (x * y))) (b + d + j * (2 * (x * y))) (p + u + i) (q + v + j)
+def Boundary.load : (ℕ → ℕ → ℕ) → Finset ℕ → (ℕ → ℕ) → (ℕ → ℕ → ℕ) → ℕ → ℕ :=
+fun (c : ℕ → ℕ → ℕ) (s : Finset ℕ) (w : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (i : ℕ) =>
+  ∑ x ∈ s, f x i + ∑ x ∈ s, ∑ y ∈ s, if x ≠ y ∧ c x y = i then w x * w y else 0
+def Boundary.NonFactor : ℕ → ℕ → Prop :=
+fun (n r : ℕ) => ∀ x ∈ Finset.range (n + 1), ∀ y ∈ Finset.range (n + 1), x + y ≤ n → x * y ≠ r
+def Boundary.MissRoot : ℕ → ℕ → Prop :=
+fun (n r : ℕ) => ∀ (x y : ℕ), x + y = n → x * y ≠ r
+def Boundary.Blocked : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun (n m r b : ℕ) =>
+  Boundary.NonFactor n r ∧ Boundary.NonFactor n b ∨
+    m < n ∧ 2 * m ^ 2 < r ∧ 2 * m ^ 2 < b ∧ Boundary.MissRoot n r ∧ Boundary.MissRoot n b
+def Boundary.atNine : ℕ → ℕ → ℕ :=
+Boundary.four✝ 1 1 4
+def Boundary.nineMass : ℕ → ℕ :=
+fun (i : ℕ) =>
+  if i = 0 then 34
+  else if i = 1 then 20 else if i = 5 ∨ i = 9 then 2 else if i = 6 ∨ i = 10 then 4 else if i = 7 then 6 else 0
+def Boundary.CompleteAt : ℕ → Prop :=
+fun (n : ℕ) =>
+  ∀ (s : Finset ℕ) (c : ℕ → ℕ → ℕ),
+    s.card = n →
+      Boundary.Good c s →
+        ∃ (d : ℕ → ℕ → ℕ), Boundary.Good d s ∧ Boundary.Binary d s ∧ Boundary.mass d s = Boundary.mass c s
+def Boundary.Gap : ℕ → ℕ → Prop :=
+fun (n k : ℕ) =>
+  ∃ (s : Finset ℕ) (c : ℕ → ℕ → ℕ),
+    s.card = n ∧
+      Boundary.Good c s ∧
+        (Boundary.palette c s).card = k ∧
+          ∀ (t : Finset ℕ) (d : ℕ → ℕ → ℕ), t.card = n → Boundary.Binary d t → Boundary.mass d t ≠ Boundary.mass c s
+def Boundary.Avoids : ℕ → (ℕ → ℕ) → Prop :=
+fun (n : ℕ) (w : ℕ → ℕ) => ∀ (i x y : ℕ), 0 < x → 0 < y → x + y = n → w i ≠ 2 * (x * y)
+Boundary.sharp_palette {n : ℕ} (hn : 9 ≤ n) : Boundary.Gap n (n - 2) ∧ ∀ (j : ℕ), Boundary.Gap n j → j ≤ n - 2
+'Boundary.sharp_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.forced_robust {n : ℕ} (hn : 9 ≤ n) :
+  ∃ (s : Finset ℕ) (c : ℕ → ℕ → ℕ),
+    s.card = n ∧
+      Boundary.Good c s ∧
+        (Boundary.palette c s).card + 2 = n ∧
+          ∀ (t : Finset ℕ) (d : ℕ → ℕ → ℕ),
+            t.card = n →
+              Boundary.Good d t →
+                Boundary.mass d t = Boundary.mass c s →
+                  Boundary.Plan d t 1 ∧
+                    ¬Boundary.Plan d t 0 ∧
+                      ∀ (a b : Finset ℕ),
+                        a.Nonempty → b.Nonempty → Disjoint a b → a ∪ b = t → ∀ (i : ℕ), ¬∀ x ∈ a, ∀ y ∈ b, d x y = i
+'Boundary.forced_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.boundary {n : ℕ} (hn : 0 < n) : Boundary.CompleteAt n ↔ n ≤ 8
+'Boundary.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.threshold {n : ℕ} (hn : 0 < n) : Boundary.Gap n (n - 2) ↔ 9 ≤ n
+'Boundary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.first_forces {s : Finset ℕ} {c : ℕ → ℕ → ℕ} (hs : s.card = 9) (hg : Boundary.Good c s)
+  (he : Boundary.mass c s = Boundary.nineMass) (a b : Finset ℕ) :
+  a.Nonempty → b.Nonempty → Disjoint a b → a ∪ b = s → ∀ (i : ℕ), ¬∀ x ∈ a, ∀ y ∈ b, c x y = i
+'Boundary.first_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.algorithm_boundary {n : ℕ} (largest : Bool) (hn : 0 < n) :
+  (∀ (s : Finset ℕ) (c : ℕ → ℕ → ℕ), s.card = n → Boundary.Good c s → Boundary.Run largest {n} (Boundary.mass c s)) ↔
+    n ≤ 8
+'Boundary.algorithm_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.first_irreducible (largest : Bool) : ¬Boundary.Run largest {9} Boundary.nineMass
+'Boundary.first_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.schedule_iff (largest : Bool) {n : ℕ} {w : ℕ → ℕ} : Boundary.Run largest {n} w ↔ Boundary.Model n w
+'Boundary.schedule_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.templates {n : ℕ} (h : 10 ≤ n) :
+  ∃ (a : ℕ) (b : ℕ) (d : ℕ) (e : ℕ),
+    0 < a ∧
+      0 < b ∧
+        0 < d ∧
+          0 < e ∧
+            a + b + d + e = n ∧
+              Boundary.Blocked n (max (max a b) (max d e)) (a * b + b * d + d * e) (a * d + a * e + b * e)
+'Boundary.templates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.mem_palette {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {i : ℕ} :
+  i ∈ Boundary.palette c s ↔ ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ c x y = i
+'Boundary.mem_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Good.restrict {c : ℕ → ℕ → ℕ} {s a : Finset ℕ} (hg : Boundary.Good c s) (h : a ⊆ s) : Boundary.Good c a
+'Boundary.Good.restrict' depends on axioms: [propext, Quot.sound]
+Boundary.Binary.nonempty {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (h : Boundary.Binary c s) : s.Nonempty
+'Boundary.Binary.nonempty' depends on axioms: [propext, Quot.sound]
+Boundary.binary_of_zero {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {p : ℕ} (hp : Boundary.Plan c s p) (hg : Boundary.Good c s)
+  (hz : p = 0) : Boundary.Binary c s
+'Boundary.binary_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.mem_iff_mass {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {i : ℕ} : i ∈ Boundary.palette c s ↔ 0 < Boundary.mass c s i
+'Boundary.mem_iff_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.mass_union {c : ℕ → ℕ → ℕ} {a b : Finset ℕ} {i : ℕ} (hd : Disjoint a b)
+  (hc : ∀ x ∈ a, ∀ y ∈ b, c x y = i ∧ c y x = i) (j : ℕ) :
+  Boundary.mass c (a ∪ b) j = Boundary.mass c a j + Boundary.mass c b j + if i = j then 2 * (a.card * b.card) else 0
+'Boundary.mass_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.extract {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {m : ℕ} (ht : Boundary.Binary c s) (hm : 0 < m)
+  (hsmall : ∀ (i : ℕ), 2 ≤ i → Boundary.mass c s i ≤ 2 * (m - 1)) :
+  ∃ (p : ℕ) (q : ℕ),
+    Boundary.Profile m s.card (Boundary.mass c s 0) (Boundary.mass c s 1) p q ∧
+      p + q + (Boundary.palette c s).card ≤ s.card + 1
+'Boundary.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.family {a b d e : ℕ} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d) (he : 0 < e) :
+  ∃ (s : Finset ℕ) (c : ℕ → ℕ → ℕ),
+    s.card = a + b + d + e ∧
+      Boundary.Good c s ∧
+        a + b + d + e ≤ (Boundary.palette c s).card + 2 ∧
+          Boundary.mass c s 0 = 2 * (a * b + b * d + d * e) ∧
+            Boundary.mass c s 1 = 2 * (a * d + a * e + b * e) ∧
+              ∀ (i : ℕ), 2 ≤ i → Boundary.mass c s i ≤ 2 * (max (max a b) (max d e) - 1)
+'Boundary.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.nine_data :
+  Boundary.Good Boundary.atNine (Finset.range 9) ∧
+    7 ≤ (Boundary.palette Boundary.atNine (Finset.range 9)).card ∧
+      Boundary.mass Boundary.atNine (Finset.range 9) = Boundary.nineMass
+'Boundary.nine_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.prime_sees {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {i v : ℕ} (hg : Boundary.Good c s) (hp : Boundary.PrimeBlock c s)
+  (hv : v ∈ s) (hi : i ∈ Boundary.palette c s) : ∃ y ∈ s.erase v, c v y = i
+'Boundary.prime_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.prime_two {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hp : Boundary.PrimeBlock c s) :
+  (Boundary.palette c s).card ≤ 2
+'Boundary.prime_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.many {s : Finset ℕ} {w : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {r t a b : ℕ} (hk : 5 ≤ s.card) (hw : ∀ x ∈ s, 0 < w x)
+  (hf : ∀ x ∈ s, Boundary.Model (w x) (f x)) (hn : ∑ x ∈ s, w x ≤ 8)
+  (he : (∑ x ∈ s, w x) ^ 2 = ∑ x ∈ s, w x ^ 2 + 2 * (a + b)) :
+  Boundary.Model (∑ x ∈ s, w x) fun (i : ℕ) =>
+    (∑ x ∈ s, f x i + if r = i then 2 * a else 0) + if t = i then 2 * b else 0
+'Boundary.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.nine {p q : ℕ} (h : Boundary.Profile 4 9 34 20 p q) (ht : p + q ≤ 3) : False
+'Boundary.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.blocked_profile {m n r b p q : ℕ} (hm : 0 < m) (ht : p + q ≤ 3) (h : Boundary.Profile m n (2 * r) (2 * b) p q)
+  (bad : Boundary.Blocked n m r b) : False
+'Boundary.blocked_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.small_prime {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {w : ℕ → ℕ} {f : ℕ → ℕ → ℕ} (hg : Boundary.Good c s)
+  (hp : Boundary.PrimeBlock c s) (hs : s.Nonempty) (hk : s.card ≤ 4) (hw : ∀ x ∈ s, 0 < w x)
+  (hf : ∀ x ∈ s, Boundary.Model (w x) (f x)) (hn : ∑ x ∈ s, w x ≤ 8) :
+  Boundary.Model (∑ x ∈ s, w x) (Boundary.load c s w f)
+'Boundary.small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.prime_density {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hp : Boundary.PrimeBlock c s)
+  (hs : s.Nonempty) : 2 * (Boundary.palette c s).card ≤ s.card
+'Boundary.prime_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.noSmallPalette {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hp : Boundary.PrimeBlock c s) (hs : 3 ≤ s.card) :
+  2 ≤ (Boundary.palette c s).card
+'Boundary.noSmallPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.primitive {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hp : Boundary.PrimeBlock c s)
+  (hs : 3 ≤ s.card) (hr : s.card ≤ (Boundary.palette c s).card + 2) : s.card = 4 ∧ (Boundary.palette c s).card = 2
+'Boundary.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.primitive_p4 {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hp : Boundary.PrimeBlock c s)
+  (hs : 3 ≤ s.card) (hr : s.card ≤ (Boundary.palette c s).card + 2) :
+  ∃ (a : ℕ) (b : ℕ) (d : ℕ) (e : ℕ) (r : ℕ) (t : ℕ),
+    s = {a, b, d, e} ∧ r ≠ t ∧ c a b = r ∧ c b d = r ∧ c d e = r ∧ c a d = t ∧ c a e = t ∧ c b e = t
+'Boundary.primitive_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Binary.good {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (h : Boundary.Binary c s) : Boundary.Good c s
+'Boundary.Binary.good' depends on axioms: [propext, Quot.sound]
+Boundary.to_model {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (h : Boundary.Binary c s) : Boundary.Model s.card (Boundary.mass c s)
+'Boundary.to_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.realize {n : ℕ} {w : ℕ → ℕ} (h : Boundary.Model n w) {s : Finset ℕ} (hs : s.card = n) :
+  ∃ (c : ℕ → ℕ → ℕ), Boundary.Good c s ∧ Boundary.Binary c s ∧ Boundary.mass c s = w
+'Boundary.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.repair {a b d e r t : ℕ} {A B D E : ℕ → ℕ} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d) (he : 0 < e)
+  (hs : a + b + d + e ≤ 8) (ma : Boundary.Model a A) (mb : Boundary.Model b B) (md : Boundary.Model d D)
+  (me : Boundary.Model e E) :
+  Boundary.Model (a + b + d + e) fun (i : ℕ) =>
+    (A i + B i + D i + E i + if r = i then 2 * (a * b + b * d + d * e) else 0) +
+      if t = i then 2 * (a * d + a * e + b * e) else 0
+'Boundary.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.no_cut {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hk : s.card ≤ (Boundary.palette c s).card + 2)
+  (fail : ¬Boundary.Model s.card (Boundary.mass c s))
+  (hm : ∀ (i x y : ℕ), 0 < x → 0 < y → x + y = s.card → Boundary.mass c s i ≠ 2 * (x * y)) (a b : Finset ℕ) :
+  a.Nonempty → b.Nonempty → Disjoint a b → a ∪ b = s → ∀ (i : ℕ), ¬∀ x ∈ a, ∀ y ∈ b, c x y = i
+'Boundary.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.weighted_small {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hs : s.Nonempty) (w : ℕ → ℕ)
+  (f : ℕ → ℕ → ℕ) (hw : ∀ x ∈ s, 0 < w x) (hf : ∀ x ∈ s, Boundary.Model (w x) (f x)) (hn : ∑ x ∈ s, w x ≤ 8) :
+  Boundary.Model (∑ x ∈ s, w x) (Boundary.load c s w f)
+'Boundary.weighted_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.small_model {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hs : s.Nonempty) (hn : s.card ≤ 8) :
+  Boundary.Model s.card (Boundary.mass c s)
+'Boundary.small_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.color_bound {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hs : s.Nonempty) :
+  (Boundary.palette c s).card + 1 ≤ s.card
+'Boundary.color_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.structural {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hs : s.Nonempty)
+  (hr : s.card ≤ (Boundary.palette c s).card + 2) :
+  ∃ (p : ℕ), Boundary.Plan c s p ∧ (Boundary.palette c s).card + 1 + p ≤ s.card
+'Boundary.structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.totals {s : Finset ℕ} {c : ℕ → ℕ → ℕ} (hg : Boundary.Good c s) (hp : (Boundary.palette c s).card ≤ 2)
+  (w : ℕ → ℕ) (f : ℕ → ℕ → ℕ) :
+  ∃ (r : ℕ) (t : ℕ) (a : ℕ) (b : ℕ),
+    (∑ x ∈ s, w x) ^ 2 = ∑ x ∈ s, w x ^ 2 + 2 * (a + b) ∧
+      Boundary.load c s w f = fun (i : ℕ) => (∑ x ∈ s, f x i + if r = i then 2 * a else 0) + if t = i then 2 * b else 0
+'Boundary.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.sum_splice {s a : Finset ℕ} {x : ℕ} (ha : a ⊆ s) (hx : x ∈ a) (w : ℕ → ℕ) :
+  ∑ z ∈ s, w z = ∑ y ∈ insert x (s \ a), if y = x then ∑ z ∈ a, w z else w y
+'Boundary.sum_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.load_splice {c : ℕ → ℕ → ℕ} {s a : Finset ℕ} {x : ℕ} (hg : Boundary.Good c s) (ha : a ⊆ s) (hx : x ∈ a)
+  (hh : Boundary.Hom c s a) (w : ℕ → ℕ) (f : ℕ → ℕ → ℕ) :
+  Boundary.load c s w f =
+    Boundary.load c (insert x (s \ a)) (fun (y : ℕ) => if y = x then ∑ z ∈ a, w z else w y) fun (y : ℕ) =>
+      if y = x then Boundary.load c a w f else f y
+'Boundary.load_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.full_palette {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hs : s.Nonempty)
+  (hk : s.card ≤ (Boundary.palette c s).card + 1) : Boundary.Binary c s
+'Boundary.full_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.one_exception {c : ℕ → ℕ → ℕ} {s : Finset ℕ} (hg : Boundary.Good c s) (hs : s.Nonempty)
+  (hk : s.card ≤ (Boundary.palette c s).card + 2) (h : ¬Boundary.Model s.card (Boundary.mass c s)) :
+  (Boundary.palette c s).card + 2 = s.card ∧ Boundary.Plan c s 1 ∧ ¬Boundary.Plan c s 0
+'Boundary.one_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.obstruction {c : ℕ → ℕ → ℕ} {s : Finset ℕ} {m r b : ℕ} (hm : 0 < m)
+  (hk : s.card ≤ (Boundary.palette c s).card + 2) (hr : Boundary.mass c s 0 = 2 * r) (hb : Boundary.mass c s 1 = 2 * b)
+  (hl : ∀ (i : ℕ), 2 ≤ i → Boundary.mass c s i ≤ 2 * (m - 1)) (bad : Boundary.Blocked s.card m r b) :
+  ¬Boundary.Model s.card (Boundary.mass c s)
+'Boundary.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.first_witness :
+  Boundary.Good Boundary.atNine (Finset.range 9) ∧
+    (Boundary.palette Boundary.atNine (Finset.range 9)).card = 7 ∧
+      Boundary.mass Boundary.atNine (Finset.range 9) = Boundary.nineMass ∧
+        ¬Boundary.Model 9 Boundary.nineMass ∧ Boundary.Avoids 9 Boundary.nineMass
+'Boundary.first_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.witnesses {n : ℕ} (hn : 9 ≤ n) :
+  ∃ (s : Finset ℕ) (c : ℕ → ℕ → ℕ),
+    s.card = n ∧
+      Boundary.Good c s ∧
+        (Boundary.palette c s).card + 2 = n ∧
+          ¬Boundary.Model n (Boundary.mass c s) ∧ Boundary.Avoids n (Boundary.mass c s)
+'Boundary.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS transitive axiom audit for 654 declarations, union [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ lake env lean -DwarningAsError=true --run Replay.lean
+Boundary.Basic  13 declarations
+Boundary.Model  13 declarations
+Boundary.Algorithm  42 declarations
+Boundary.Gallai  15 declarations
+Boundary.Primitive  30 declarations
+Boundary.Plan  15 declarations
+Boundary.Structural  16 declarations
+Boundary.Binary  28 declarations
+Boundary.Profile  12 declarations
+Boundary.Counting  40 declarations
+Boundary.Realize  8 declarations
+Boundary.Arithmetic  54 declarations
+Boundary.Root  7 declarations
+Boundary.Many  47 declarations
+Boundary.Repair  12 declarations
+Boundary.Path  10 declarations
+Boundary.Totals  8 declarations
+Boundary.Weights  4 declarations
+Boundary.Small  6 declarations
+Boundary.Obstruction  50 declarations
+Boundary.Family  120 declarations
+  identical theorem Boundary.mass.eq_1
+Boundary.Nine  42 declarations
+Boundary.Witness  46 declarations
+Boundary  17 declarations
+655 entries, 1 identical repeats
+PASS kernel replay, 24 modules, 654 declarations, 551 theorem declarations
+exit 0
+
+SHA-256 of verification inputs
+c314cb17b1c535a0f9498103af4c2fb68e82f30a64c17e46f09c2b8adcbd7d32  Boundary.lean
+cd34a49e6ed22ddfcb58c21aa76a9f9b4af6f08abc4c605e5e7cb52874febd94  Boundary/Algorithm.lean
+fbd0df0fc4c4288bcca00f2248f6237e4409249c7ff119f08ae21662694a8f2f  Boundary/Arithmetic.lean
+ecbc460dcae2b1d488c6d88822f267eef42e7cca5ffaff698c849b9e4053c92b  Boundary/Basic.lean
+72433954bd6d9cf215c65d7cee16c343a679a67b3ef071d3b2fed5d077620096  Boundary/Binary.lean
+abebabf29d1d04b3f3a2d7efe7eca96d88ed16271a9d1fb596e360a895091643  Boundary/Counting.lean
+f832ec60d3523d782b21173f42d626d32a8b1410d09cb5537c0a2801f1d55d67  Boundary/Family.lean
+5af2db7565e9048ee3d3c7135c4a0b37da393184529c9100d7bed1c903453e57  Boundary/Gallai.lean
+073fcb5284700841f4ea2c5b6bde1a50bbd9640b188fff4149c575c28e95e976  Boundary/Many.lean
+fb83d84bcc93e4f691c5504617a15505017630af24f5455939379c5a88754ddf  Boundary/Model.lean
+d27a4bacc07ca7284b32963fd8c647645c4f49569dc08094edc03a7e2f117f5e  Boundary/Nine.lean
+14e240a7cd2f077ab2abf096a1cad94a845a7ebc0d7f8e08d498992a9c7793d9  Boundary/Obstruction.lean
+abbe062fd97de2d22fa6b859f8e627d5bde8317b85e4d0fe88a8cae4a08968eb  Boundary/Path.lean
+63d32b78fcafe2d9c17736a52636896bd1c3fa11dfc30f2b801c972e3f987f41  Boundary/Plan.lean
+473a9006e5dd6eac87da99469029bc74958fdf56c000932941801bd38cc5436e  Boundary/Primitive.lean
+a9e45609010674589893e1782f667d9319650c18d92956b30cc462cbafc3449a  Boundary/Profile.lean
+8ac5002511f554cdc080257d0dbdfbb64d5550af5f68512ce3f99863f2a5e97a  Boundary/Realize.lean
+29b4f77b7ca3c6bd5aa9a81f4719f3dbb77fe4c55d2a53cd03b0de30b04c9360  Boundary/Repair.lean
+9150418594a1d1c07f133f98992473f192912fd4713f349b790ab8461aa06527  Boundary/Root.lean
+cbef31af87325228167b8b1544e758474e90bf7e094b7cd4a210dd0ad8dc4609  Boundary/Small.lean
+99340b6decb6afe6c98034967c8cbf855c6d6a3bfe65fa8a2966fcfa9b155b5e  Boundary/Structural.lean
+47c4d69626cc4a659f69ed8c1f481004e53347083de366a03a116fe8cf1eb45d  Boundary/Totals.lean
+da0b6a2376ad62283307e8c91abebd921ccff32fd63745169ff15070c19b2eb2  Boundary/Weights.lean
+05428fc89b9c53d9994eb303123a072c249400900a050a561e10fa057c50d2f2  Boundary/Witness.lean
+66bb3c4c797b1984537d7132eac5486016c4d1c4fec21324746227dc26e359b4  Audit.lean
+0c3fc3a000c3f254768e42d5cff230c1d945fc65a05766d463ef61b57de82c67  Replay.lean
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean-toolchain
+a867e2eab6b90c0c844357b3b7bdaef2a6bc78ff1273b54ac3ceea6ebc9bd999  lakefile.toml
+9fe0a3b8d871bfcbbaa34c48831550ae2c4a43a2ecab59367bd1716b1d0f9d1e  lake-manifest.json
+988464eb638f1cbbae80d70aa79ee92ba2f9d04e2729147ab1a79b4a2e13e64b  verify.py
+PASS all checks
